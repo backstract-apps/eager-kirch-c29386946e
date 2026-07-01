@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eager-kirch-c29386946e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-6a5ba8-coll-c5c6c6cd903f4891ac3562aa5b02cefa/ # e.g. /infallible-naveen-... eager-kirch-c29386946e/
+  scaleTargetRef:
+    name: eager-kirch-c29386946e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eager-kirch-c29386946e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
